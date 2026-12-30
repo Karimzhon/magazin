@@ -1,0 +1,206 @@
+@use 'breakpoints' as *;
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 14px 12px;
+        border-top: 1px solid var(--color-line);
+        text-align: left;
+        vertical-align: middle;
+
+        &:first-child {
+            padding-left: 20px;
+        }
+
+        &:last-child {
+            padding-right: 20px;
+        }
+    }
+
+    th {
+        padding-block: 10px;
+        color: var(--color-muted);
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .is-number {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .is-action {
+        width: 1px;
+        text-align: right;
+        color: #a3abba;
+
+        svg {
+            display: block;
+        }
+    }
+
+    .is-title {
+        font-weight: 550;
+    }
+
+    .is-hidden-on-tablet {
+        @include tablet {
+            display: none;
+        }
+    }
+
+    .is-secondary {
+        color: var(--color-muted);
+    }
+
+    // Убранная позиция поступления: зачёркнута, но кнопка «Восстановить» яркая.
+    tr.is-removed td:not(.is-action) {
+        color: #8791a5;
+        text-decoration: line-through;
+    }
+
+    tr.is-clickable {
+        cursor: pointer;
+
+        &:hover {
+            background: var(--color-hover);
+        }
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+    }
+}
+
+// На телефоне строка становится компактной: название и главное число сверху,
+// подробности мелким текстом под ними. Второстепенные колонки скрыты.
+.data-table:not(.is-form) {
+    @include phone {
+        display: block;
+
+        thead,
+        .is-action,
+        .is-hidden-on-phone {
+            display: none;
+        }
+
+        tbody {
+            display: block;
+        }
+
+        tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: baseline;
+            gap: 3px 16px;
+            padding: 14px 16px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        td,
+        td:first-child,
+        td:last-child {
+            grid-column: 1;
+            padding: 0;
+            border: 0;
+            color: var(--color-muted);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        // Повтор класса делает эти правила важнее, чем правила для крайних ячеек.
+        .is-title.is-title {
+            grid-row: 1;
+            color: var(--color-ink);
+            font-size: 16px;
+        }
+
+        // Название с фото занимает обе строки.
+        .is-title.is-tall {
+            grid-row: 1 / span 2;
+        }
+
+        .is-main.is-main,
+        .is-side.is-side {
+            grid-column: 2;
+            text-align: right;
+        }
+
+        .is-main.is-main {
+            grid-row: 1;
+            color: var(--color-ink);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .is-side.is-side {
+            grid-row: 2;
+        }
+    }
+}
+
+// Таблица с полями ввода: на телефоне у каждого поля своя подпись.
+.data-table.is-form {
+    @include phone {
+        display: block;
+
+        thead {
+            display: none;
+        }
+
+        tbody {
+            display: block;
+        }
+
+        tr {
+            position: relative;
+            display: block;
+            padding: 12px 0;
+            border-top: 1px solid var(--color-line);
+        }
+
+        td,
+        td:first-child,
+        td:last-child {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            width: auto;
+            padding: 5px 0;
+            border: 0;
+
+            &[data-label]::before {
+                content: attr(data-label);
+                color: var(--color-muted);
+            }
+        }
+
+        .is-title.is-title {
+            padding-right: 44px;
+        }
+
+        // От убранной позиции остаются название и кнопка «Восстановить».
+        .is-removed td:not(.is-title, .is-action) {
+            display: none;
+        }
+
+        .is-removed .is-title.is-title {
+            min-height: 44px;
+            padding-right: 160px;
+        }
+
+        // Кнопка стоит в углу, напротив названия.
+        .is-action.is-action {
+            position: absolute;
+            top: 6px;
+            right: 0;
+            padding: 0;
+        }
+    }
+}

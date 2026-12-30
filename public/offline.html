@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нет связи с системой</title>
+    <style>
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            box-sizing: border-box;
+            background: #f5f6f8;
+            color: #1a2233;
+            font: 17px/1.5 'Segoe UI', system-ui, sans-serif;
+            text-align: center;
+        }
+
+        main {
+            max-width: 420px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 24px;
+        }
+
+        p {
+            margin: 0 0 24px;
+            color: #667085;
+        }
+
+        button {
+            min-height: 54px;
+            padding: 0 28px;
+            border: 0;
+            border-radius: 14px;
+            background: #3361e0;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Нет связи с системой</h1>
+        <p>
+            Если компьютер только что включили, подождите: страница откроется сама.
+            Если не открывается, запустите Docker Desktop.
+        </p>
+        <button type="button" id="retry">Попробовать сейчас</button>
+    </main>
+    <script>
+        const CHECK_INTERVAL = 3000;
+
+        async function check() {
+            try {
+                await fetch('/favicon.svg', { cache: 'no-store' });
+
+                location.reload();
+            } catch {
+                // Система ещё не запустилась, проверим позже.
+            }
+        }
+
+        document.getElementById('retry').addEventListener('click', check);
+        setInterval(check, CHECK_INTERVAL);
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+name: magazin
+
+services:
+    app:
+        build:
+            context: .
+            target: app
+        init: true
+        restart: unless-stopped
+        # По умолчанию система открывается только на этом компьютере.
+        # Для телефонов в той же сети Wi-Fi укажите в .env: SHOP_HOST=0.0.0.0
+        ports:
+            - "${SHOP_HOST:-127.0.0.1}:8000:8000"
+        environment:
+            DB_DATABASE: /data/database.sqlite
+            PHOTOS_PATH: /data/photos
+            ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
+            ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Скопируйте .env.example в .env и укажите ADMIN_PASSWORD}
+            PHP_CLI_SERVER_WORKERS: 4
+        volumes:
+            - data:/data
+        healthcheck:
+            test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/favicon.svg') ? 0 : 1);"]
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        # Для разработки: docker compose watch
+        develop:
+            watch:
+                - action: sync
+                  path: ./app
+                  target: /app/app
+                - action: sync
+                  path: ./routes
+                  target: /app/routes
+                - action: sync
+                  path: ./lang
+                  target: /app/lang
+                - action: rebuild
+                  path: ./config
+                - action: rebuild
+                  path: ./database/migrations
+                - action: rebuild
+                  path: ./resources
+                - action: rebuild
+                  path: ./composer.lock
+                - action: rebuild
+                  path: ./package-lock.json
+
+    test:
+        build:
+            context: .
+            target: test
+        profiles:
+            - test
+
+volumes:
+    data:

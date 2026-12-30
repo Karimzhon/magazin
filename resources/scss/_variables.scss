@@ -1,0 +1,36 @@
+:root {
+    --color-ink: #1a2233;
+    --color-muted: #667085;
+    --color-line: #e6e9ef;
+    --color-control-line: #cdd3de;
+    --color-surface: #ffffff;
+    --color-page: #f5f6f8;
+    --color-hover: #f7f8fa;
+    --color-soft: #eef1f6;
+    --color-soft-dark: #e3e8f0;
+
+    --color-primary: #3361e0;
+    --color-primary-dark: #2850c4;
+    --color-primary-tint: #edf2fe;
+
+    --color-income: #0f7a55;
+    --color-warning: #a15c00;
+    --color-warning-dot: #f0a020;
+    --color-warning-tint: #fff6e5;
+    --color-danger: #c22f45;
+    --color-danger-dark: #a32439;
+    --color-danger-tint: #fdeef0;
+
+    --radius-small: 11px;
+    --radius: 14px;
+    --radius-large: 20px;
+
+    --shadow-floating: 0 12px 32px rgb(26 34 51 / 14%);
+
+    --control-height: 50px;
+    --top-bar-height: 64px;
+    --tab-bar-height: 64px;
+
+    /* Меняется, когда открыта экранная клавиатура. */
+    --keyboard-height: 0px;
+}

@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Enums\UserRole;
+use Closure;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class EnsureUserHasRole
+{
+    /**
+     * Использование в маршрутах: middleware('role:superadmin,admin').
+     */
+    public function handle(Request $request, Closure $next, string ...$roles): Response
+    {
+        $user = $request->user();
+
+        if (! $user?->is_active) {
+            throw new AuthenticationException;
+        }
+
+        $allowedRoles = array_map(fn (string $role) => UserRole::from($role), $roles);
+
+        abort_unless(in_array($user->role, $allowedRoles, true), Response::HTTP_FORBIDDEN);
+
+        return $next($request);
+    }
+}

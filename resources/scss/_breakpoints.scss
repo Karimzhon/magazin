@@ -1,0 +1,14 @@
+$phone: 720px;
+$tablet: 1100px;
+
+@mixin phone {
+    @media (max-width: #{$phone - 1px}) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: #{$tablet - 1px}) {
+        @content;
+    }
+}

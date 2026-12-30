@@ -1,0 +1,64 @@
+// Чек для термопринтера: печатается отдельно от сайта, поэтому стили свои.
+// Лента чёрно-белая, серый цвет и тонкие линии на ней не видны.
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+// По краям ленты принтер не печатает: у 80 мм рабочих 72, у 58 мм — 48.
+.receipt {
+    padding: 2mm 4mm 4mm;
+
+    &.is-narrow {
+        padding-inline: 5mm;
+        font-size: 12px;
+    }
+}
+
+.receipt-header,
+.receipt-footer {
+    text-align: center;
+}
+
+.receipt-header h1 {
+    font-size: 1.4em;
+}
+
+.receipt-title {
+    margin-top: 2mm;
+    font-weight: 700;
+}
+
+.receipt-section {
+    margin-top: 2mm;
+    padding-top: 2mm;
+    border-top: 1px dashed #000000;
+}
+
+.receipt-item + .receipt-item {
+    margin-top: 1.5mm;
+}
+
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+
+    span:last-child {
+        white-space: nowrap;
+    }
+}
+
+.receipt-total {
+    font-size: 1.35em;
+    font-weight: 700;
+}

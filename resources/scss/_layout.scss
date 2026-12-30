@@ -1,0 +1,98 @@
+@use 'breakpoints' as *;
+
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+
+    @include tablet {
+        padding: 24px 24px 40px;
+    }
+
+    @include phone {
+        gap: 16px;
+        padding: 20px 16px 24px;
+    }
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-height: var(--control-height);
+}
+
+.page-header-actions {
+    display: flex;
+    gap: 12px;
+
+    @include phone {
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+
+        .button {
+            flex: 1 1 auto;
+        }
+    }
+}
+
+// Белая карточка: в ней живут фильтры и список раздела.
+.card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+}
+
+.card-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+
+    @include phone {
+        padding: 12px;
+
+        > * {
+            width: 100%;
+        }
+    }
+}
+
+.text-muted {
+    color: var(--color-muted);
+}
+
+.text-income {
+    color: var(--color-income);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.is-nowrap {
+    white-space: nowrap;
+
+    @include tablet {
+        white-space: normal;
+    }
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    margin: -10px 0 0 -6px;
+    color: var(--color-primary);
+    font-weight: 550;
+    text-decoration: none;
+}
